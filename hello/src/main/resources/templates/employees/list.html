@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Message: <span th:text="${message}"></span></h2>
+    <h2>Address: <span th:text="${address}"></span></h2>
+    <h2>URL: <span th:text="@{${url}}"> list Employee</span></h2>
+
+    <h2>Employee Detail</h2>
+    <ul>
+      <li>ID: <span th:text="${employee.id}"></span></li>
+      <li>Name: <span th:text="${employee.name}"></span></li>
+    </ul>
+    <h2>Employee Detail 2</h2>
+    <ul>
+      <li>ID: <span th:text="*{id}"></span></li>
+      <li>Name: <span th:text="*{name}"></span></li>
+    </ul>
+  </body>
+</html>

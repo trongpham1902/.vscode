@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tính hình chữ nhật</title>
+  </head>
+  <body>
+    <h2>TÍNH DIỆN TÍCH & CHU VI HÌNH CHỮ NHẬT</h2>
+
+    <form action="/dientich/calc" method="post">
+      <div>
+        Chiều dài:
+        <input type="number" name="length" required />
+      </div>
+
+      <div>
+        Chiều rộng:
+        <input type="number" name="width" required />
+      </div>
+
+      <button type="submit">Tính</button>
+    </form>
+
+    <hr />
+
+    <p>Diện tích: <span th:text="${area}"></span></p>
+    <p>Chu vi: <span th:text="${perimeter}"></span></p>
+  </body>
+</html>
