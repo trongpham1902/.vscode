@@ -1,0 +1,21 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:fragment="admin-layout(title, content)"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <title th:replace="${title}">Admin</title>
+  </head>
+
+  <body>
+    <header>
+      <section>Admin section</section>
+      <nav th:replace="layouts/admin-menu :: admin-menu"></nav>
+    </header>
+
+    <main th:replace="${content}"></main>
+
+    <footer>Footer</footer>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Create Student</h1>
+    <form th:action="@{/students/create}" th:object="${student}" method="post">
+        <div>
+            <label for="id">ID:</label>
+            <input type="text" id="id" th:field="*{id}" />
+            <th:errors field = "id" th:if="${#fields.hasErrors('id')}" th:errors = "*{id}"></th:errors>
+        </div>
+        <div>
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" th:field="*{name}" />
+             <th:errors field = "name" th:if="${#fields.hasErrors('name')}" th:errors = "*{name}"></th:errors>
+        </div>
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" id="email" th:field="*{email}" />
+             <th:errors field = "email" th:if="${#fields.hasErrors('email')}" th:errors = "*{email}"></th:errors>
+        </div>
+        <div>
+            <label for="phone">Phone:</label>
+            <input type="text" id="phone" th:field="*{phone}" />
+             <th:errors field = "phone" th:if="${#fields.hasErrors('phone')}" th:errors = "*{phone}"></th:errors>
+        </div>
+        <div>
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" th:field="*{dob}" />
+             <th:errors field = "dob" th:if="${#fields.hasErrors('dob')}" th:errors = "*{dob}"></th:errors>
+        </div>
+        <div>
+            <label for="gender">Gender:</label>
+            <select id="gender" th:field="*{gender}" >
+                <option value="true">Male</option>
+                <option value="false">Female</option>
+            </select>  
+             <th:errors field = "gender" th:if="${#fields.hasErrors('gender')}" th:errors = "*{gender}"></th:errors> 
+        </div>
+        <br>
+        <br>
+        <div>
+            <button type="submit">Create</button>
+        </div>
+
+        <hr>
+        <h3 th:text = "${message}"></h3>
+        <h3>Detail of Saved student</h3>
+        <ul th:object = "${student}">
+            <li>ID : <span th:text="*{id}"></span></li>
+Nảm            <li>Name : <span th:text="*{name}"></span></li>
+            <li>Email : <span th:text="*{email}"></span></li>
+            <li>Phone : <span th:text="*{phone}"></span></li>
+            <li>Date of Birth : <span th:text="*{dob}"></span></li>
+            <li>Gender : <span th:text="*{gender} ? 'Male' : 'Female'"></span></li>
+        </ul>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layoutslab4/layout :: layout(~{::content})}"
+>
+  <body>
+    <div th:fragment="content">
+      <h1 th:text="#{menu.home}">Trang chủ</h1>
+      <p>Nội dung trang Home gggggg</p>
+    </div>
+  </body>
+</html>

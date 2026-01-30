@@ -1,0 +1,21 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="view(title, content)">
+  <head>
+    <meta charset="UTF-8" />
+    <title th:insert="${title}">TITLE</title>
+  </head>
+  <body>
+    <header>
+      <h1>Online Shopping</h1>
+    </header>
+
+    <nav th:replace="~{/shared/menu}"></nav>
+
+    <article th:insert="${content}"></article>
+
+    <footer>
+      <hr />
+      &copy; 2024 by FPT Polytechnic. All rights reserved.
+    </footer>
+  </body>
+</html>

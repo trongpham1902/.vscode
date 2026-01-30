@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Create Staff</title>
+  </head>
+  <body>
+    <i th:text="${message}"></i>
+
+    <form
+      th:object="${staff}"
+      action="/staff/create/save"
+      method="post"
+      enctype="multipart/form-data"
+    >
+      <!-- Email -->
+      Email:
+      <input type="email" th:field="*{id}" />
+      <hr />
+
+      <!-- Full name -->
+      Họ và tên:
+      <input type="text" th:field="*{fullname}" />
+      <hr />
+
+      <!-- Gender -->
+      Giới tính:
+      <input type="radio" th:field="*{gender}" value="true" /> Nam
+      <input type="radio" th:field="*{gender}" value="false" /> Nữ
+      <hr />
+
+      <!-- Birthday -->
+      Ngày sinh:
+      <input type="date" th:field="*{birthday}" />
+      <hr />
+
+      <!-- Photo -->
+      Hình ảnh:
+      <input type="file" name="photo_file" />
+      <hr />
+
+      <!-- Level -->
+      Cấp bậc:
+      <select th:field="*{level}">
+        <option value="0">Úy</option>
+        <option value="1">Tá</option>
+        <option value="2">Tướng</option>
+      </select>
+      <hr />
+
+      <!-- Salary -->
+      Lương:
+      <input type="number" th:field="*{salary}" />
+      <hr />
+
+      <button type="submit">Create</button>
+    </form>
+  </body>
+</html>

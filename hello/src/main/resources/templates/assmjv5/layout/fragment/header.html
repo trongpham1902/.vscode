@@ -1,0 +1,163 @@
+<div th:fragment="header">
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+      <!-- LOGO -->
+      <a
+        class="navbar-brand fw-bold fs-4 text-primary"
+        th:href="@{/home/index22}"
+      >
+        <i class="bi bi-cart-check-fill me-1"></i> J5-STORE
+      </a>
+
+      <!-- TOGGLE -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMain"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- MENU -->
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <!-- HOME -->
+          <li class="nav-item">
+            <a class="nav-link fw-medium" th:href="@{/home/index22}">
+              Trang chủ
+            </a>
+          </li>
+
+          <!-- PRODUCT -->
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle fw-medium"
+              data-bs-toggle="dropdown"
+            >
+              Sản phẩm
+            </a>
+            <ul class="dropdown-menu shadow border-0">
+              <li>
+                <a
+                  class="dropdown-item"
+                  th:href="@{/product/list-by-category/1}"
+                >
+                  Điện thoại
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  th:href="@{/product/list-by-category/2}"
+                >
+                  Máy tính bảng
+                </a>
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <a class="dropdown-item fw-bold" th:href="@{/home/index}">
+                  Tất cả sản phẩm
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- ADMIN FULL -->
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle text-danger fw-bold"
+              data-bs-toggle="dropdown"
+            >
+              <i class="bi bi-shield-lock-fill"></i> Quản trị
+            </a>
+            <ul class="dropdown-menu shadow border-0">
+              <li>
+                <a class="dropdown-item" th:href="@{/admin/category/index}">
+                  Loại hàng
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" th:href="@{/admin/product/index}">
+                  Sản phẩm
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" th:href="@{/admin/order/index}">
+                  Đơn hàng
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" th:href="@{/admin/account/index}">
+                  Tài khoản
+                </a>
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <a
+                  class="dropdown-item text-primary"
+                  th:href="@{/admin/report/revenue}"
+                >
+                  Thống kê doanh thu
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- RIGHT -->
+        <div class="d-flex align-items-center gap-3">
+          <!-- CART -->
+          <a th:href="@{/home/cart}" class="position-relative text-dark">
+            <i class="bi bi-bag fs-4"></i>
+            <span
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+            >
+              0
+            </span>
+          </a>
+
+          <!-- ACCOUNT -->
+          <div class="dropdown">
+            <button
+              class="btn btn-primary rounded-pill px-4 dropdown-toggle"
+              data-bs-toggle="dropdown"
+            >
+              <i class="bi bi-person-circle me-1"></i> Tài khoản
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+              <li>
+                <a class="dropdown-item" th:href="@{/auth/login}">
+                  Đăng nhập
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" th:href="@{/account/sign-up}">
+                  Đăng ký
+                </a>
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <a class="dropdown-item" th:href="@{/order/list}"> Đơn hàng </a>
+              </li>
+              <li>
+                <a class="dropdown-item" th:href="@{/account/edit-profile}">
+                  Hồ sơ
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item text-danger fw-bold"
+                  th:href="@{/auth/logout}"
+                >
+                  Đăng xuất
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
